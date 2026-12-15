@@ -13,10 +13,20 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.pilahku.makassar"
+      "package": "com.pilahku.makassar",
+      "permissions": [
+        "CAMERA"
+      ]
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "PilahKu butuh kamera untuk scan sampah."
+        }
+      ],
+      "expo-font"
     ],
     "scheme": "pilahku"
   }
