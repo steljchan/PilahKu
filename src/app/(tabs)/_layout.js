@@ -7,7 +7,7 @@ export default function TabsLayout() {
       tabBar={(props) => <TabBar {...props} />}
       screenOptions={{
         headerShown: false,
-        animation: 'shift', // layar ikut bergeser kiri-kanan saat pindah tab
+        animation: 'shift', 
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Scan' }} />

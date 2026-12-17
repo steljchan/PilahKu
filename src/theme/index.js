@@ -12,6 +12,18 @@ export const colors = {
   border: '#222222',
   white: '#FFFFFF',
   tabActive: '#E6EFE6',
+  line: '#E4E0D6',      // garis pemisah tipis
+  card: '#FFFFFF',
+  warn: '#C77A1E',      // label "Kotor"
+  ok: '#2E7D32',        // label "Bersih"
+};
+
+// Warna 4 kategori Makassar
+export const category = {
+  organik: { label: 'Organik', color: '#2E7D32', soft: '#E6F2E7' },
+  anorganik: { label: 'Anorganik', color: '#1565C0', soft: '#E5EEF9' },
+  b3: { label: 'B3', color: '#C62828', soft: '#FBE9E9' },
+  residu: { label: 'Residu', color: '#616161', soft: '#EEEEEE' },
 };
 
 export const radius = { sm: 8, md: 12, lg: 20, xl: 28, pill: 999 };
