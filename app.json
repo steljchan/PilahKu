@@ -26,7 +26,8 @@
           "cameraPermission": "PilahKu butuh kamera untuk scan sampah."
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-audio"
     ],
     "scheme": "pilahku"
   }
