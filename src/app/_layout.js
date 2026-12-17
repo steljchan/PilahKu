@@ -40,8 +40,10 @@ export default function RootLayout() {
       >
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="hasil" />
         <Stack.Screen name="summary" />
         <Stack.Screen name="item/[id]" />
+        <Stack.Screen name="olah/[metode]" />
       </Stack>
     </>
   );
