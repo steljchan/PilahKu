@@ -1,5 +1,13 @@
+
 import { useState } from 'react';
-import { View, Text, TextInput, Pressable, ScrollView, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -10,25 +18,40 @@ import { colors, font, radius } from '../../theme';
 export default function ProfileScreen() {
   const router = useRouter();
   const p = useProfile();
+
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(p.name);
+  const [draft, setDraft] = useState(p.name || '');
 
   const startEdit = () => {
-    setDraft(p.name);
+    setDraft(p.name || '');
     setEditing(true);
   };
 
   const saveName = () => {
     const name = draft.trim();
-    if (name) saveProfile({ name });
+
+    if (!name) return;
+
+    saveProfile({ name });
     setEditing(false);
   };
 
   const rows = [
-    { label: 'Tinggal di', value: p.tinggal, icon: 'home-outline' },
-    { label: 'Halaman Bertanah', value: p.halaman, icon: 'leaf-outline' },
-    { label: 'Maggot BSF', value: p.maggot, icon: 'bug-outline' },
-    { label: 'Hasil olahan untuk', value: p.hasil, icon: 'repeat-outline' },
+    {
+      label: 'Tinggal di',
+      value: p.tinggal,
+      icon: 'home-outline',
+    },
+    {
+      label: 'Maggot BSF',
+      value: p.maggot,
+      icon: 'bug-outline',
+    },
+    {
+      label: 'Hasil olahan untuk',
+      value: p.hasil,
+      icon: 'repeat-outline',
+    },
   ];
 
   return (
@@ -38,17 +61,18 @@ export default function ProfileScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Judul halaman */}
         <View style={styles.header}>
           <View style={styles.back}>
             <BackButton to="/(tabs)" />
           </View>
+
           <Text style={styles.pageTitle}>Profile</Text>
         </View>
 
-        {/* Avatar + nama (bisa diubah) */}
         <View style={styles.avatar}>
-          <Text style={styles.initial}>{(p.name || '?').trim().charAt(0).toUpperCase()}</Text>
+          <Text style={styles.initial}>
+            {(p.name || '?').trim().charAt(0).toUpperCase()}
+          </Text>
         </View>
 
         {editing ? (
@@ -64,22 +88,50 @@ export default function ProfileScreen() {
               onSubmitEditing={saveName}
               style={styles.nameInput}
             />
-            <Pressable onPress={saveName} style={styles.nameOk} hitSlop={8}>
-              <Ionicons name="checkmark" size={16} color={colors.white} />
+
+            <Pressable
+              onPress={saveName}
+              style={styles.nameOk}
+              hitSlop={8}
+            >
+              <Ionicons
+                name="checkmark"
+                size={16}
+                color={colors.white}
+              />
             </Pressable>
           </View>
         ) : (
-          <Pressable onPress={startEdit} style={styles.nameRow} hitSlop={8}>
-            <Text style={styles.name}>{p.name}</Text>
-            <Ionicons name="pencil" size={13} color={colors.muted} />
+          <Pressable
+            onPress={startEdit}
+            style={styles.nameRow}
+            hitSlop={8}
+          >
+            <Text style={styles.name}>
+              {p.name || 'Nama Pengguna'}
+            </Text>
+
+            <Ionicons
+              name="pencil"
+              size={13}
+              color={colors.muted}
+            />
           </Pressable>
         )}
 
-        {/* Profil kamu */}
         <View style={styles.titleRow}>
           <Text style={styles.sectionTitle}>Profil kamu</Text>
-          <Pressable onPress={() => router.push('/onboarding')} style={styles.edit}>
-            <Ionicons name="pencil" size={10} color={colors.ink} />
+
+          <Pressable
+            onPress={() => router.push('/onboarding')}
+            style={styles.edit}
+          >
+            <Ionicons
+              name="pencil"
+              size={10}
+              color={colors.ink}
+            />
+
             <Text style={styles.editTxt}>Ubah</Text>
           </Pressable>
         </View>
@@ -88,11 +140,21 @@ export default function ProfileScreen() {
           {rows.map((r) => (
             <View key={r.label} style={styles.card}>
               <View style={styles.iconBox}>
-                <Ionicons name={r.icon} size={16} color={colors.green} />
+                <Ionicons
+                  name={r.icon}
+                  size={16}
+                  color={colors.green}
+                />
               </View>
-              <Text style={styles.cardLabel}>{r.label}</Text>
+
+              <Text style={styles.cardLabel}>
+                {r.label}
+              </Text>
+
               <View style={styles.chip}>
-                <Text style={styles.chipTxt}>{r.value || '-'}</Text>
+                <Text style={styles.chipTxt}>
+                  {r.value || '-'}
+                </Text>
               </View>
             </View>
           ))}
@@ -103,12 +165,34 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg },
-  scroll: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 24 },
+  root: {
+    flex: 1,
+    backgroundColor: colors.bg,
+  },
 
-  header: { alignItems: 'center', justifyContent: 'center', height: 30, marginBottom: 20 },
-  back: { position: 'absolute', left: 0 },
-  pageTitle: { fontFamily: font.bold, fontSize: 18, color: colors.ink },
+  scroll: {
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 24,
+  },
+
+  header: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 30,
+    marginBottom: 20,
+  },
+
+  back: {
+    position: 'absolute',
+    left: 0,
+  },
+
+  pageTitle: {
+    fontFamily: font.bold,
+    fontSize: 18,
+    color: colors.ink,
+  },
 
   avatar: {
     width: 84,
@@ -119,7 +203,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  initial: { fontFamily: font.semibold, fontSize: 34, color: colors.white },
+
+  initial: {
+    fontFamily: font.semibold,
+    fontSize: 34,
+    color: colors.white,
+  },
 
   nameRow: {
     flexDirection: 'row',
@@ -130,7 +219,13 @@ const styles = StyleSheet.create({
     marginBottom: 28,
     minHeight: 34,
   },
-  name: { fontFamily: font.medium, fontSize: 18, color: colors.ink },
+
+  name: {
+    fontFamily: font.medium,
+    fontSize: 18,
+    color: colors.ink,
+  },
+
   nameInput: {
     minWidth: 180,
     paddingVertical: 6,
@@ -144,6 +239,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
     textAlign: 'center',
   },
+
   nameOk: {
     width: 28,
     height: 28,
@@ -153,8 +249,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  sectionTitle: { fontFamily: font.semibold, fontSize: 14, color: colors.ink },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+
+  sectionTitle: {
+    fontFamily: font.semibold,
+    fontSize: 14,
+    color: colors.ink,
+  },
+
   edit: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -166,9 +273,17 @@ const styles = StyleSheet.create({
     borderColor: '#D5D0C4',
     backgroundColor: colors.white,
   },
-  editTxt: { fontFamily: font.medium, fontSize: 10, color: colors.ink },
 
-  list: { gap: 10 },
+  editTxt: {
+    fontFamily: font.medium,
+    fontSize: 10,
+    color: colors.ink,
+  },
+
+  list: {
+    gap: 10,
+  },
+
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -180,6 +295,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     gap: 12,
   },
+
   iconBox: {
     width: 32,
     height: 32,
@@ -188,7 +304,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cardLabel: { flex: 1, fontFamily: font.medium, fontSize: 12, color: colors.ink },
-  chip: { backgroundColor: colors.chipBg, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5 },
-  chipTxt: { fontFamily: font.semibold, fontSize: 10, color: colors.chipText },
+
+  cardLabel: {
+    flex: 1,
+    fontFamily: font.medium,
+    fontSize: 12,
+    color: colors.ink,
+  },
+
+  chip: {
+    backgroundColor: colors.chipBg,
+    borderRadius: radius.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+  },
+
+  chipTxt: {
+    fontFamily: font.semibold,
+    fontSize: 10,
+    color: colors.chipText,
+  },
 });

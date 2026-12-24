@@ -1,15 +1,14 @@
+
 import { useSyncExternalStore } from 'react';
 
-// State sementara (hilang saat app ditutup).
-// Nanti ganti penyimpanannya ke src/db (SQLite) tanpa mengubah layar.
 let state = {
   done: false,
   name: 'Stella J. Chandra',
-  tinggal: null,   // 'Kos/Asrama' | 'Rumah'
-  halaman: null,   // 'Ada' | 'Tidak Ada'
-  maggot: null,    // 'Bersedia' | 'Tidak'
-  hasil: null,     // 'Pupuk' | 'Dijual' | 'Pembersih Rumah'
+  tinggal: null,
+  maggot: null,
+  hasil: null,
 };
+
 const listeners = new Set();
 
 export const getProfile = () => state;
